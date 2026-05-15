@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta
+            name="description"
+            content="GeoTip Daily helps you learn one GeoGuessr meta tip at a time."
+        />
+        <title>GeoTip Daily</title>
+        <link rel="stylesheet" href="style.css" />
+        <link rel="icon" type="image/png" href="static/favicon.png" />
+    </head>
+    <body>
+        <div class="app-shell">
+            <header class="topbar">
+                <div>
+                    <p class="brand-kicker">GeoTip Daily</p>
+                    <h1>Learn one country meta a day.</h1>
+                </div>
+                <nav class="nav" aria-label="Primary">
+                    <button
+                        class="nav-btn is-active"
+                        data-view="home"
+                        type="button"
+                    >
+                        Home
+                    </button>
+                    <button class="nav-btn" data-view="browse" type="button">
+                        Browse
+                    </button>
+                    <button class="nav-btn" data-view="quiz" type="button">
+                        Quiz
+                    </button>
+                    <button class="nav-btn" data-view="learned" type="button">
+                        Learned <span class="badge" id="learned-badge">0</span>
+                    </button>
+                </nav>
+            </header>
+
+            <main class="main-grid">
+                <section
+                    class="view is-active"
+                    data-view="home"
+                    aria-labelledby="home-title"
+                >
+                    <div class="section-header">
+                        <div>
+                            <p class="eyebrow">Tip of the day</p>
+                            <h2 id="home-title">Your daily GeoGuessr meta</h2>
+                        </div>
+                    </div>
+                    <div id="daily-tip-slot" class="stack"></div>
+                    <div
+                        id="stats-bar"
+                        class="stats-bar"
+                        aria-live="polite"
+                    ></div>
+                </section>
+
+                <section
+                    class="view"
+                    data-view="learned"
+                    aria-labelledby="learned-title"
+                >
+                    <div class="section-header">
+                        <div>
+                            <p class="eyebrow">Learned</p>
+                            <h2 id="learned-title">Saved tips</h2>
+                        </div>
+                    </div>
+                    <div id="learned-empty" class="empty-state"></div>
+                    <div id="learned-list" class="card-grid"></div>
+                </section>
+
+                <section
+                    class="view"
+                    data-view="browse"
+                    aria-labelledby="browse-title"
+                >
+                    <div class="section-header">
+                        <div>
+                            <p class="eyebrow">Browse</p>
+                            <h2 id="browse-title">Tip library</h2>
+                        </div>
+                    </div>
+                    <div class="filters">
+                        <label>
+                            <span>Search</span>
+                            <input
+                                id="search-input"
+                                type="search"
+                                placeholder="Search body, title, or country"
+                            />
+                        </label>
+                        <label>
+                            <span>Country</span>
+                            <select id="country-filter"></select>
+                        </label>
+                        <label>
+                            <span>Category</span>
+                            <select id="category-filter"></select>
+                        </label>
+                        <label>
+                            <span>Difficulty</span>
+                            <select id="difficulty-filter"></select>
+                        </label>
+                    </div>
+                    <div id="browse-meta" class="meta-line"></div>
+                    <div id="browse-list" class="card-grid"></div>
+                </section>
+
+                <section
+                    class="view"
+                    data-view="quiz"
+                    aria-labelledby="quiz-title"
+                >
+                    <div class="section-header">
+                        <div>
+                            <p class="eyebrow">Quiz</p>
+                            <h2 id="quiz-title">Retention check</h2>
+                        </div>
+                        <button
+                            id="start-quiz-btn"
+                            class="primary-btn"
+                            type="button"
+                        >
+                            Start quiz
+                        </button>
+                    </div>
+                    <div id="quiz-slot" class="stack"></div>
+                </section>
+            </main>
+        </div>
+
+        <div id="tip-modal" class="modal" aria-hidden="true">
+            <div class="modal-backdrop" data-close-modal="true"></div>
+            <div
+                class="modal-panel"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="modal-title"
+            >
+                <button
+                    class="icon-btn modal-close"
+                    type="button"
+                    data-close-modal="true"
+                    aria-label="Close tip"
+                ></button>
+                <div id="modal-body"></div>
+            </div>
+        </div>
+
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+        <script src="app.js"></script>
+    </body>
+</html>

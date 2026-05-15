@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+scraper/__pycache__/
+.DS_Store
+geotip-daily-prd-v3.md
+tips.json
+run.bat
