@@ -52,6 +52,40 @@ body {
     overflow-y: auto;
 }
 
+* {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(212, 159, 73, 0.6) rgba(32, 36, 29, 0.9);
+}
+
+*::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+
+*::-webkit-scrollbar-track {
+    background: rgba(18, 20, 16, 0.95);
+    border-radius: 999px;
+    border: 1px solid rgba(53, 57, 47, 0.7);
+}
+
+*::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+        180deg,
+        rgba(212, 159, 73, 0.75),
+        rgba(138, 160, 106, 0.55)
+    );
+    border-radius: 999px;
+    border: 2px solid rgba(18, 20, 16, 0.95);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(
+        180deg,
+        rgba(250, 230, 182, 0.9),
+        rgba(212, 159, 73, 0.8)
+    );
+}
+
 button,
 input,
 select {
@@ -519,6 +553,8 @@ h1 {
 
 .modal-image-frame {
     margin-top: 6px;
+    aspect-ratio: auto;
+    min-height: 40vh;
 }
 
 .image-loading {
@@ -592,8 +628,8 @@ h1 {
 .modal-panel {
     position: relative;
     z-index: 1;
-    width: 780px;
-    max-width: 100%;
+    width: 60vw;
+    max-width: 70vw;
     max-height: 88vh;
     overflow: auto;
     padding: 24px;
@@ -623,12 +659,11 @@ h1 {
 
 .modal-image {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
+    object-fit: contain;
     opacity: 0;
     transition: opacity 180ms ease;
-    position: absolute;
-    inset: 0;
+    position: static;
     z-index: 2;
 }
 

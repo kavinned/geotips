@@ -574,7 +574,7 @@ function openModal(tipId) {
                     ? `
                 <div class="image-frame modal-image-frame">
                     <span class="image-loading">loading...</span>
-                    <img class="modal-image" src="${escapeHtml(tip.image_url)}" alt="${escapeHtml(tip.title)}" onload="this.classList.add('loaded'); this.previousElementSibling?.classList.add('is-hidden');" />
+                    <img class="modal-image" src="${escapeHtml(tip.image_url)}" alt="${escapeHtml(tip.title)}" onload="this.classList.add('loaded'); this.previousElementSibling?.classList.add('is-hidden'); this.closest('.modal-image-frame')?.classList.add('is-loaded');" />
                 </div>
             `
                     : ""
