@@ -24,12 +24,7 @@
     box-sizing: border-box;
 }
 
-html {
-    scrollbar-gutter: stable;
-}
-
-html,
-body {
+body, html {
     margin: 0;
     min-height: 100%;
     background:
@@ -46,12 +41,15 @@ body {
         linear-gradient(180deg, #171914, #0f100d 70%);
     color: var(--text);
     font-family: var(--sans);
+    scrollbar-gutter: stable;
 }
 
 body {
     padding: 24px;
-    min-height: 100vh;
-    min-width: 100vw;
+    min-height: 100dvh;
+    max-width: 100dvw;
+    width: 100%;
+    overflow-y: auto;
 }
 
 button,
@@ -65,7 +63,7 @@ button {
 }
 
 .app-shell {
-    max-width: 1180px;
+    max-width: 70vw;
     margin: 0 auto;
 }
 
@@ -613,8 +611,8 @@ h1 {
     justify-content: center;
     align-items: center;
     width: 30px;
-    height: 10px;
-    border-radius: 0 14px 0 0;
+    height: 30px;
+    border-radius: calc(24px - 10px);
 }
 
 .modal-hero {
